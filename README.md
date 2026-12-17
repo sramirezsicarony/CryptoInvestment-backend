@@ -3,7 +3,7 @@
 API REST en **Node.js + Express + TypeScript** para seguir criptomonedas en tiempo real con datos de
 **CoinMarketCap**. Guarda una lista de seguimiento (watchlist), toma instantáneas periódicas de las
 cotizaciones en **MySQL** y sirve el historial para las gráficas de la SPA
-([repositorio del frontend](../crypto-investment-frontend)).
+([repositorio del frontend](https://github.com/sramirezsicarony/CryptoInvestment-frontend)).
 
 Prueba técnica para IGNIWEB S.A.S.
 
@@ -80,7 +80,7 @@ Todas las respuestas de error tienen el mismo formato:
 ## Instalación
 
 ```bash
-git clone <url-del-repositorio> crypto-investment-backend
+git clone https://github.com/sramirezsicarony/CryptoInvestment-backend.git crypto-investment-backend
 cd crypto-investment-backend
 npm install
 cp .env.example .env        # en PowerShell: Copy-Item .env.example .env
