@@ -64,7 +64,7 @@
                 "status"
               ]
             },
-            "description": "Última instantánea, estado de CoinMarketCap (ok/degraded/down), créditos usados y siguiente ejecución del job."
+            "description": "Última instantánea, estado de CoinMarketCap (ok/degraded/down), créditos usados y configuración activa."
           },
           "event": [
             {
