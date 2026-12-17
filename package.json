@@ -17,7 +17,9 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force",
     "jobs:sync-coins": "tsx src/cli/sync-coins.ts",
-    "jobs:snapshot": "tsx src/cli/snapshot.ts"
+    "jobs:snapshot": "tsx src/cli/snapshot.ts",
+    "jobs:snapshot:prod": "node dist/cli/snapshot.js",
+    "jobs:sync-coins:prod": "node dist/cli/sync-coins.js"
   },
   "author": "Santiago Ramirez",
   "license": "UNLICENSED",
