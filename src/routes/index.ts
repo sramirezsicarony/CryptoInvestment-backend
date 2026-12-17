@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getCoinHistory, searchCoins } from '../controllers/coins.controller.js';
 import { getQuotes, getStatus } from '../controllers/quotes.controller.js';
+import { streamEvents } from '../controllers/stream.controller.js';
 import {
   addToWatchlist,
   backfillHistory,
@@ -41,3 +42,6 @@ apiRouter.post('/watchlist/:cmcId/backfill', validate(cmcIdParamSchema, 'params'
 
 apiRouter.get('/quotes', getQuotes);
 apiRouter.get('/status', getStatus);
+
+/** Canal de eventos en tiempo real (Server-Sent Events). */
+apiRouter.get('/stream', streamEvents);
