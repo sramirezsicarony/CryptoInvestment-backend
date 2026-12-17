@@ -1,6 +1,14 @@
 import type { NextFunction, Request, Response } from 'express';
 import { AppError } from '../errors/app-error.js';
+import { Prisma } from '../generated/prisma/client.js';
 import { logger } from '../lib/logger.js';
+
+function isPrismaError(error: unknown, code: string): boolean {
+  return (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    (error as { code: string }).code === code
+  );
+}
 
 /** Ruta no encontrada dentro de /api. */
 export function notFoundHandler(_req: Request, _res: Response, next: NextFunction): void {
@@ -24,6 +32,17 @@ export function errorHandler(
     }
     res.status(error.status).json({
       error: { code: error.code, message: error.message, details: error.details },
+    });
+    return;
+  }
+
+  // Violación de un índice único (p. ej. dos altas simultáneas de la misma moneda).
+  if (isPrismaError(error, 'P2002')) {
+    res.status(409).json({
+      error: {
+        code: 'ALREADY_IN_WATCHLIST',
+        message: 'La moneda ya está en la lista de seguimiento',
+      },
     });
     return;
   }
