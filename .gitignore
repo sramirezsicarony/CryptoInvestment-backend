@@ -1,0 +1,21 @@
+# Dependencias y compilados
+node_modules/
+dist/
+coverage/
+src/generated/
+
+# Variables de entorno: la clave de CoinMarketCap NUNCA se versiona
+.env
+.env.*
+!.env.example
+
+# Logs y sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
