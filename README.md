@@ -232,8 +232,9 @@ Códigos de error principales:
 | --- | --- | --- |
 | 400 | `VALIDATION_ERROR` | El cuerpo no es un JSON válido. |
 | 404 | `NOT_FOUND`, `COIN_NOT_FOUND` | La moneda no está en la watchlist o no existe en el catálogo. |
-| 409 | `ALREADY_IN_WATCHLIST`, `WATCHLIST_FULL` | La moneda ya se sigue o se llegó al máximo. |
+| 409 | `ALREADY_IN_WATCHLIST` | La moneda ya está en la lista. |
 | 422 | `VALIDATION_ERROR` | Parámetros inválidos (`details` dice qué campo falló). |
+| 422 | `WATCHLIST_FULL` | Se llegó al máximo de monedas (`WATCHLIST_MAX_ITEMS`). |
 | 429 | `TOO_MANY_REQUESTS` | Más de 120 peticiones por minuto desde la misma IP. |
 | 503 | `PROVIDER_RATE_LIMIT`, `PROVIDER_UNAVAILABLE`, `PROVIDER_NOT_CONFIGURED` | CoinMarketCap limitó el uso, no responde o falta la clave. |
 
