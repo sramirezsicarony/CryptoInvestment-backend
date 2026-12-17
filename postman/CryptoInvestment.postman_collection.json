@@ -1,0 +1,748 @@
+{
+  "info": {
+    "name": "CryptoInvestment API (Node.js)",
+    "description": "API propia del backend CryptoInvestment (Express + Prisma + MySQL) y llamadas de referencia a CoinMarketCap.\n\nVariables: `base_url` (por defecto http://localhost:3000/api), `cmc_id` (1 = Bitcoin) y `cmc_api_key`.\n\nLa clave de CoinMarketCap NO está en esta colección: `cmc_api_key` es una variable de tipo secreto vacía en el entorno. Solo la usan las peticiones de la carpeta \"CoinMarketCap (referencia)\"; la API propia nunca la pide porque el backend la lee de su `.env`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "cmc_id",
+      "value": "1"
+    },
+    {
+      "key": "cmc_base_url",
+      "value": "https://pro-api.coinmarketcap.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sistema",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Estado del proceso y de la conexión a MySQL."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estado de datos y proveedor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "status"
+              ]
+            },
+            "description": "Última instantánea, estado de CoinMarketCap (ok/degraded/down), créditos usados y siguiente ejecución del job."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Monedas",
+      "item": [
+        {
+          "name": "Buscar por nombre o símbolo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coins/search?q=bit&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coins",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "bit"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Busca en el catálogo local (sincronizado desde /v1/cryptocurrency/map). No consume créditos."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar — error de validación (q vacío)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coins/search?q=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coins",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Formato de error uniforme', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historial — rango rápido 24h",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coins/{{cmc_id}}/history?range=24h",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coins",
+                "{{cmc_id}}",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "range",
+                  "value": "24h"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historial — rango rápido 7d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coins/{{cmc_id}}/history?range=7d",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coins",
+                "{{cmc_id}}",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "range",
+                  "value": "7d"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historial — rango rápido 30d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coins/{{cmc_id}}/history?range=30d",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coins",
+                "{{cmc_id}}",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "range",
+                  "value": "30d"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historial — fechas desde/hasta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coins/{{cmc_id}}/history?from=2026-12-01T00:00:00Z&to=2026-12-15T23:59:59Z",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coins",
+                "{{cmc_id}}",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01T00:00:00Z"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-15T23:59:59Z"
+                }
+              ]
+            },
+            "description": "Rango personalizado en ISO 8601 (UTC). Máximo 366 días; se devuelven como mucho 500 puntos (muestreo)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historial — error: desde > hasta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/coins/{{cmc_id}}/history?from=2026-12-15T00:00:00Z&to=2026-12-01T00:00:00Z",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "coins",
+                "{{cmc_id}}",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-15T00:00:00Z"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-01T00:00:00Z"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Formato de error uniforme', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.error.code).to.eql('VALIDATION_ERROR');",
+                  "  pm.expect(body.error.message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Watchlist",
+      "item": [
+        {
+          "name": "Listar watchlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/watchlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "watchlist"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Agregar moneda",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/watchlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "watchlist"
+              ]
+            },
+            "description": "Agrega la moneda y guarda su primera cotización (1 crédito). Si ya estaba responde 409 ALREADY_IN_WATCHLIST.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmcId\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201 o 409\", () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Agregar — error: moneda inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/watchlist",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "watchlist"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cmcId\": 999999999\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Formato de error uniforme', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.error.code).to.eql('COIN_NOT_FOUND');",
+                  "  pm.expect(body.error.message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Precargar historial (30 días)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/watchlist/{{cmc_id}}/backfill",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "watchlist",
+                "{{cmc_id}}",
+                "backfill"
+              ]
+            },
+            "description": "Descarga 30 días de historial horario con /v3/cryptocurrency/quotes/historical (~8 créditos). Solo se ejecuta una vez por moneda."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quitar moneda",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/watchlist/{{cmc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "watchlist",
+                "{{cmc_id}}"
+              ]
+            },
+            "description": "Quita la moneda de la watchlist; su historial se conserva."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cotizaciones",
+      "item": [
+        {
+          "name": "Cotizaciones de la watchlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/quotes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quotes"
+              ]
+            },
+            "description": "Precio, % 1h/24h/7d, volumen 24h y capitalización de cada moneda seguida. Caché de 5 s en el backend."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stream SSE (tiempo real)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/stream",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stream"
+              ]
+            },
+            "description": "Server-Sent Events: quotes.updated, watchlist.changed, history.updated, provider.status. En Postman se ve mejor desde la pestaña de eventos; el navegador lo consume con EventSource."
+          }
+        }
+      ]
+    },
+    {
+      "name": "CoinMarketCap (referencia)",
+      "description": "Llamadas directas a CoinMarketCap que usa el backend. Requieren poner tu clave en la variable secreta `cmc_api_key` del entorno. No la guardes en la colección.",
+      "item": [
+        {
+          "name": "Uso de créditos (key/info)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-CMC_PRO_API_KEY",
+                "value": "{{cmc_api_key}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cmc_base_url}}/v1/key/info",
+              "host": [
+                "{{cmc_base_url}}"
+              ],
+              "path": [
+                "v1",
+                "key",
+                "info"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Mapa de monedas (map)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-CMC_PRO_API_KEY",
+                "value": "{{cmc_api_key}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cmc_base_url}}/v1/cryptocurrency/map?listing_status=active&start=1&limit=5000",
+              "host": [
+                "{{cmc_base_url}}"
+              ],
+              "path": [
+                "v1",
+                "cryptocurrency",
+                "map"
+              ],
+              "query": [
+                {
+                  "key": "listing_status",
+                  "value": "active"
+                },
+                {
+                  "key": "start",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5000"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Cotización actual (quotes/latest)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-CMC_PRO_API_KEY",
+                "value": "{{cmc_api_key}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cmc_base_url}}/v3/cryptocurrency/quotes/latest?id=1,1027&convert=USD&skip_invalid=true",
+              "host": [
+                "{{cmc_base_url}}"
+              ],
+              "path": [
+                "v3",
+                "cryptocurrency",
+                "quotes",
+                "latest"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1,1027"
+                },
+                {
+                  "key": "convert",
+                  "value": "USD"
+                },
+                {
+                  "key": "skip_invalid",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Cotización histórica (quotes/historical)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-CMC_PRO_API_KEY",
+                "value": "{{cmc_api_key}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cmc_base_url}}/v3/cryptocurrency/quotes/historical?id=1&interval=1h&count=720&convert=USD",
+              "host": [
+                "{{cmc_base_url}}"
+              ],
+              "path": [
+                "v3",
+                "cryptocurrency",
+                "quotes",
+                "historical"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                },
+                {
+                  "key": "interval",
+                  "value": "1h"
+                },
+                {
+                  "key": "count",
+                  "value": "720"
+                },
+                {
+                  "key": "convert",
+                  "value": "USD"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}
