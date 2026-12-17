@@ -1,0 +1,84 @@
+// Modelo de datos de CryptoInvestment (MySQL 8 / MariaDB 10.6+).
+// Todas las fechas se guardan en UTC. Los montos usan DECIMAL, nunca FLOAT.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+  runtime             = "nodejs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// Catálogo local de monedas, sincronizado a diario desde /v1/cryptocurrency/map.
+/// La búsqueda (F1) se hace sobre esta tabla, sin gastar créditos de CoinMarketCap.
+model Cryptocurrency {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  /// Id de CoinMarketCap: único y estable (el símbolo se repite entre redes).
+  cmcId     Int      @unique(map: "cryptocurrencies_cmc_id_unique") @map("cmc_id") @db.UnsignedInt
+  name      String   @db.VarChar(150)
+  symbol    String   @db.VarChar(30)
+  slug      String   @db.VarChar(150)
+  /// Ranking por capitalización; ordena los resultados de búsqueda.
+  cmcRank   Int?     @map("cmc_rank") @db.UnsignedInt
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  watchlistItem WatchlistItem?
+  snapshots     PriceSnapshot[]
+
+  @@index([name], map: "cryptocurrencies_name_index")
+  @@index([symbol], map: "cryptocurrencies_symbol_index")
+  @@index([cmcRank], map: "cryptocurrencies_cmc_rank_index")
+  @@map("cryptocurrencies")
+}
+
+/// Lista de seguimiento compartida por el grupo de inversores (una moneda a lo sumo una vez).
+model WatchlistItem {
+  id                  Int       @id @default(autoincrement()) @db.UnsignedInt
+  cryptocurrencyId    Int       @unique(map: "watchlist_items_cryptocurrency_id_unique") @map("cryptocurrency_id") @db.UnsignedInt
+  /// Orden en el tablero.
+  position            Int       @default(0) @db.UnsignedSmallInt
+  /// Momento en que se precargó el historial de 30 días (null = pendiente).
+  historyBackfilledAt DateTime? @map("history_backfilled_at") @db.DateTime(3)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+
+  cryptocurrency Cryptocurrency @relation(fields: [cryptocurrencyId], references: [id], onDelete: Cascade, map: "watchlist_items_cryptocurrency_id_foreign")
+
+  @@map("watchlist_items")
+}
+
+/// Origen de una instantánea de precio.
+enum SnapshotSource {
+  /// Tarea programada (cada N minutos).
+  snapshot
+  /// Precarga de historial al agregar la moneda.
+  backfill
+}
+
+/// Historial de precios construido por el propio sistema (F5).
+model PriceSnapshot {
+  id               BigInt         @id @default(autoincrement()) @db.UnsignedBigInt
+  cryptocurrencyId Int            @map("cryptocurrency_id") @db.UnsignedInt
+  priceUsd         Decimal        @map("price_usd") @db.Decimal(30, 12)
+  percentChange1h  Decimal?       @map("percent_change_1h") @db.Decimal(16, 6)
+  percentChange24h Decimal?       @map("percent_change_24h") @db.Decimal(16, 6)
+  percentChange7d  Decimal?       @map("percent_change_7d") @db.Decimal(16, 6)
+  volume24h        Decimal?       @map("volume_24h") @db.Decimal(32, 2)
+  marketCap        Decimal?       @map("market_cap") @db.Decimal(32, 2)
+  /// Momento del dato según CoinMarketCap (last_updated), en UTC.
+  quotedAt         DateTime       @map("quoted_at") @db.DateTime(0)
+  source           SnapshotSource @default(snapshot)
+  createdAt        DateTime       @default(now()) @map("created_at") @db.DateTime(3)
+
+  cryptocurrency Cryptocurrency @relation(fields: [cryptocurrencyId], references: [id], onDelete: Cascade, map: "price_snapshots_cryptocurrency_id_foreign")
+
+  /// Evita duplicar el mismo dato de CMC y sirve (por su prefijo) a la consulta por rango.
+  @@unique([cryptocurrencyId, quotedAt], map: "price_snapshots_coin_quoted_at_unique")
+  @@map("price_snapshots")
+}
