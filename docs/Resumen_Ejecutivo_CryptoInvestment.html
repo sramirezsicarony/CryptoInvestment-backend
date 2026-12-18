@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoInvestment · Resumen ejecutivo de la entrega</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f4f6;">
+<tr><td align="center" style="padding:24px 12px;">
+
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:12px;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f2937;font-size:15px;line-height:1.55;">
+
+<!-- Encabezado -->
+<tr><td style="background-color:#4338ca;border-radius:12px 12px 0 0;padding:28px 32px;">
+  <p style="margin:0;color:#c7d2fe;font-size:13px;letter-spacing:.04em;text-transform:uppercase;">Prueba técnica · IGNIWEB S.A.S.</p>
+  <h1 style="margin:6px 0 4px;color:#ffffff;font-size:26px;line-height:1.25;">CryptoInvestment</h1>
+  <p style="margin:0;color:#e0e7ff;font-size:15px;">Resumen ejecutivo de la entrega · Node.js + React · backend v1.0.4 · frontend v1.0.1</p>
+</td></tr>
+
+<!-- Intro -->
+<tr><td style="padding:28px 32px 8px;">
+  <p style="margin:0 0 14px;">Cordial saludo:</p>
+  <p style="margin:0 0 14px;">Le comparto la entrega de la prueba técnica. <strong>CryptoInvestment</strong> es una aplicación web de una sola página para seguir criptomonedas con datos de CoinMarketCap: búsqueda, lista de seguimiento guardada en base de datos, tablero que se actualiza solo e historial de precios con gráficas.</p>
+  <p style="margin:0;">Está dividida en dos proyectos: una <strong>API en Node.js 22 con Express 5, TypeScript, Prisma y MySQL</strong>, y una <strong>SPA en React 19 con Vite, TanStack Query y Recharts</strong>. Las cotizaciones llegan a la pantalla en tiempo real mediante Server-Sent Events. Está <strong>publicada en AWS</strong> para probarla directamente desde el navegador durante la evaluación.</p>
+</td></tr>
+
+<!-- Botones -->
+<tr><td style="padding:22px 32px 6px;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td style="background-color:#16a34a;border-radius:8px;"><a href="https://node.3-148-89-98.sslip.io" style="display:inline-block;padding:12px 18px;color:#ffffff;text-decoration:none;font-weight:600;">Abrir la aplicación</a></td>
+    <td width="10"></td>
+    <td style="background-color:#4338ca;border-radius:8px;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-backend" style="display:inline-block;padding:12px 18px;color:#ffffff;text-decoration:none;font-weight:600;">Backend</a></td>
+    <td width="10"></td>
+    <td style="background-color:#4338ca;border-radius:8px;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-frontend" style="display:inline-block;padding:12px 18px;color:#ffffff;text-decoration:none;font-weight:600;">Frontend</a></td>
+    <td width="10"></td>
+    <td style="background-color:#ffffff;border:2px solid #4338ca;border-radius:8px;"><a href="https://drive.google.com/file/d/1UWZOEKU9yuRsO3mWug255AzfBacyw2sP/view?usp=sharing" style="display:inline-block;padding:10px 18px;color:#4338ca;text-decoration:none;font-weight:600;">Video</a></td>
+  </tr></table>
+</td></tr>
+
+<!-- Probarla -->
+<tr><td style="padding:22px 32px 4px;">
+  <h2 style="margin:0 0 10px;font-size:19px;color:#111827;">Cómo probarla</h2>
+  <p style="margin:0 0 10px;"><strong>En línea:</strong> abra <a href="https://node.3-148-89-98.sslip.io" style="color:#4338ca;font-weight:600;">node.3-148-89-98.sslip.io</a>. No requiere usuario ni instalación.</p>
+  <p style="margin:0 0 10px;"><strong>En su equipo:</strong> se ejecuta en local con <strong>Node.js 22</strong>, una base <strong>MySQL 8 o MariaDB 10.6+</strong> y una clave gratuita de CoinMarketCap. Después de crear la base <code>crypto_investment_node</code>:</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background-color:#111827;border-radius:8px;padding:14px 16px;font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.7;color:#e5e7eb;">
+    <span style="color:#9ca3af;"># API (terminal 1)</span><br>
+    git clone https://github.com/sramirezsicarony/CryptoInvestment-backend.git<br>
+    cd CryptoInvestment-backend &amp;&amp; npm install<br>
+    cp .env.example .env &nbsp;<span style="color:#9ca3af;"># DATABASE_URL y CMC_API_KEY</span><br>
+    npm run db:migrate &amp;&amp; npm run db:generate &amp;&amp; npm run db:seed<br>
+    npm run dev<br>
+    <br>
+    <span style="color:#9ca3af;"># SPA (terminal 2)</span><br>
+    git clone https://github.com/sramirezsicarony/CryptoInvestment-frontend.git<br>
+    cd CryptoInvestment-frontend &amp;&amp; npm install &amp;&amp; npm run dev
+  </td></tr></table>
+  <p style="margin:10px 0 0;">Luego se abre <strong>http://localhost:5173</strong>. Al arrancar, la API descarga el catálogo de monedas y toma la primera instantánea por sí sola. El paso a paso, con la solución de problemas, está en la <strong>Guía de ejecución</strong> adjunta.</p>
+</td></tr>
+
+<!-- Funcionalidades -->
+<tr><td style="padding:26px 32px 4px;">
+  <h2 style="margin:0 0 12px;font-size:19px;color:#111827;">Requisitos funcionales cumplidos</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;border-collapse:collapse;">
+    <tr><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;width:34%;font-weight:600;vertical-align:top;">Búsqueda</td><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;">Por nombre o símbolo sobre un catálogo local de 7 669 monedas: responde al instante y no gasta créditos. Se maneja con el teclado.</td></tr>
+    <tr><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;vertical-align:top;">Lista de seguimiento</td><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;">Guardada en MySQL: es la misma al recargar, en otro navegador o en el celular. Quitar una moneda es inmediato y se revierte si falla.</td></tr>
+    <tr><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;vertical-align:top;">Tablero</td><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;">Precio, variación de 1 h, 24 h y 7 d, volumen y capitalización. Alzas en verde ▲, bajas en rojo ▼ y un destello cuando cambia el precio.</td></tr>
+    <tr><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;vertical-align:top;">Actualización automática</td><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;">En tiempo real por SSE y, de respaldo, cada 15 s, 30 s, 60 s o 5 min sin recargar, con la hora de la última actualización y el estado de la conexión.</td></tr>
+    <tr><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;vertical-align:top;">Historial con Recharts</td><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;">Rangos de 24 h, 7 d y 30 d o fechas desde/hasta, con datos propios guardados cada 5 minutos. Al agregar una moneda se precargan sus últimos 30 días.</td></tr>
+    <tr><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;vertical-align:top;">Diseño responsive</td><td style="padding:9px 10px;border-bottom:1px solid #e5e7eb;">Probado a 360, 768 y 1366 px sin desplazamiento horizontal: tabla en escritorio y tarjetas en tablet y celular.</td></tr>
+    <tr><td style="padding:9px 10px;font-weight:600;vertical-align:top;">Mensajes de error</td><td style="padding:9px 10px;">Avisos claros por servidor caído, límite de consultas, proveedor no disponible, datos desactualizados, fechas inválidas y rangos sin datos, conservando siempre los últimos datos en pantalla.</td></tr>
+  </table>
+</td></tr>
+
+<!-- Decisiones -->
+<tr><td style="padding:26px 32px 4px;">
+  <h2 style="margin:0 0 12px;font-size:19px;color:#111827;">Decisiones técnicas clave</h2>
+  <ul style="margin:0;padding-left:20px;">
+    <li style="margin-bottom:8px;"><strong>La clave de la API nunca llega al navegador.</strong> La SPA solo consulta la API propia; la clave vive en el <code>.env</code> del servidor y no está en ningún repositorio.</li>
+    <li style="margin-bottom:8px;"><strong>Uso eficiente del plan gratuito.</strong> Una tarea programada guarda los precios de toda la lista cada 5 minutos en una sola llamada (cerca del 58 % del plan mensual), sin importar cuántas personas tengan la página abierta. Si CoinMarketCap limita el uso, la API pausa las llamadas y sigue sirviendo los últimos datos.</li>
+    <li style="margin-bottom:8px;"><strong>Historial propio.</strong> Los precios guardados en MySQL alimentan la gráfica; la consulta usa un índice compuesto y se muestrea a 500 puntos como máximo.</li>
+    <li style="margin-bottom:8px;"><strong>Estado sencillo en React.</strong> TanStack Query maneja los datos del servidor (caché, polling, actualizaciones optimistas); Context y <code>useReducer</code> solo guardan las preferencias y los avisos. No hizo falta Redux.</li>
+    <li style="margin-bottom:0;"><strong>Arquitectura por capas</strong> en la API (rutas, controladores, servicios, repositorios), con validación Zod y un único formato de error para todo.</li>
+  </ul>
+</td></tr>
+
+<!-- Calidad -->
+<tr><td style="padding:26px 32px 4px;">
+  <h2 style="margin:0 0 12px;font-size:19px;color:#111827;">Calidad y forma de trabajo</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td width="33%" align="center" style="padding:14px 6px;background-color:#eef2ff;border-radius:8px;"><div style="font-size:24px;font-weight:700;color:#4338ca;">70</div><div style="font-size:13px;color:#4b5563;">pruebas automáticas (40 + 30)</div></td>
+    <td width="8"></td>
+    <td width="33%" align="center" style="padding:14px 6px;background-color:#eef2ff;border-radius:8px;"><div style="font-size:24px;font-weight:700;color:#4338ca;">34</div><div style="font-size:13px;color:#4b5563;">pull requests (20 + 14)</div></td>
+    <td width="8"></td>
+    <td width="33%" align="center" style="padding:14px 6px;background-color:#eef2ff;border-radius:8px;"><div style="font-size:24px;font-weight:700;color:#4338ca;">17</div><div style="font-size:13px;color:#4b5563;">capturas de evidencia</div></td>
+  </tr></table>
+  <ul style="margin:14px 0 0;padding-left:20px;">
+    <li style="margin-bottom:8px;">Las pruebas simulan CoinMarketCap, así que se ejecutan sin gastar créditos. TypeScript estricto y linter en ambos proyectos.</li>
+    <li style="margin-bottom:0;">Flujo Git con ramas <strong>main</strong>, <strong>develop</strong> y <strong>feature/*</strong>: cada funcionalidad entró por pull request y cada versión quedó etiquetada y publicada como release: <strong>v1.0.4</strong> en el backend y <strong>v1.0.1</strong> en el frontend.</li>
+  </ul>
+</td></tr>
+
+<!-- Entregables -->
+<tr><td style="padding:26px 32px 4px;">
+  <h2 style="margin:0 0 12px;font-size:19px;color:#111827;">Qué se entrega</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;border-collapse:collapse;">
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://node.3-148-89-98.sslip.io" style="color:#4338ca;font-weight:600;">Aplicación publicada</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">AWS EC2 con HTTPS (opcional del enunciado), disponible durante la evaluación</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-backend" style="color:#4338ca;font-weight:600;">Repositorio del backend</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">API Node.js, migraciones, seeder, pruebas y README</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-frontend" style="color:#4338ca;font-weight:600;">Repositorio del frontend</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">SPA React, pruebas y README</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-backend/blob/main/docs/ANALISIS.md" style="color:#4338ca;font-weight:600;">Documento de análisis</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">Requisitos, modelo de datos y decisiones</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-backend/blob/main/docs/API_COINMARKETCAP.md" style="color:#4338ca;font-weight:600;">Uso de la API de CoinMarketCap</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">Límites, endpoints, créditos y errores</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-backend/tree/main/postman" style="color:#4338ca;font-weight:600;">Colección de Postman</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">Endpoints de la API propia, sin la clave</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-frontend/tree/main/docs/evidencias" style="color:#4338ca;font-weight:600;">Capturas de evidencia</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">360, 768 y 1366 px, persistencia y casos de error</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;color:#4338ca;">Documentación técnica (Word)</td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">Adjunta: análisis, decisiones, implementación, pruebas y evidencias</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;font-weight:600;color:#4338ca;">Guía de ejecución (Word)</td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">Adjunta: instalación local paso a paso y solución de problemas</td></tr>
+    <tr><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;"><a href="https://drive.google.com/file/d/1UWZOEKU9yuRsO3mWug255AzfBacyw2sP/view?usp=sharing" style="color:#4338ca;font-weight:600;">Video de metodología</a></td><td style="padding:8px 10px;border-bottom:1px solid #e5e7eb;">Estructura, decisiones y pruebas del numeral 6 (máx. 15 min)</td></tr>
+    <tr><td style="padding:8px 10px;"><a href="https://github.com/sramirezsicarony/CryptoInvestment-backend/releases/latest" style="color:#4338ca;font-weight:600;">Release del backend</a> · <a href="https://github.com/sramirezsicarony/CryptoInvestment-frontend/releases/latest" style="color:#4338ca;font-weight:600;">del frontend</a></td><td style="padding:8px 10px;">Backend v1.0.4 y frontend v1.0.1</td></tr>
+  </table>
+</td></tr>
+
+<!-- Nota -->
+<tr><td style="padding:24px 32px 4px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background-color:#eef2ff;border-left:4px solid #4338ca;border-radius:6px;padding:14px 16px;font-size:14px;">
+    <strong>Despliegue:</strong> la aplicación corre en un servidor <strong>AWS EC2</strong> con HTTPS (Let's Encrypt): la API y la SPA en contenedores detrás de un proxy Caddy, con su propia base en MySQL y el canal en tiempo real activo. En su equipo se ejecuta sin Docker. La clave de CoinMarketCap no viaja en los repositorios ni en estos documentos: vive solo en el servidor, y quien lo ejecute en local usa la suya en el <code>.env</code> del backend.
+  </td></tr></table>
+</td></tr>
+
+<!-- Cierre -->
+<tr><td style="padding:24px 32px 30px;">
+  <p style="margin:0 0 14px;">Quedo atento a cualquier comentario o pregunta.</p>
+  <p style="margin:0;">Cordialmente,<br><strong>Santiago Ramirez Sicarony</strong></p>
+</td></tr>
+
+</table>
+
+<p style="margin:14px 0 0;font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:12px;color:#9ca3af;">CryptoInvestment · Datos de CoinMarketCap</p>
+
+</td></tr>
+</table>
+</body>
+</html>
