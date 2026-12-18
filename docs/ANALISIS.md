@@ -80,7 +80,7 @@ Prioridad: **M** = obligatorio (mínimo del enunciado), **D** = deseable (mejora
 | **RNF-08** | Tiempo | Manejo consistente de zonas horarias. | node-cron en UTC, columnas `DATETIME` en UTC y fechas ISO 8601 con `Z` en la API. La interfaz convierte a America/Bogota con `Intl.DateTimeFormat` (S-03). |
 | **RNF-09** | Mantenibilidad | Código tipado, organizado por capas y probado. | 1. TypeScript estricto en ambos repositorios. 2. Backend en capas `routes → controllers → services → repositories`. 3. 40 pruebas en el backend (Vitest y Supertest, con base de pruebas y CMC simulado) y 30 en el frontend (Vitest, Testing Library y jsdom). 4. ESLint (backend) y oxlint (frontend) sin errores. |
 | **RNF-10** | Seguridad | Validación de entradas y protección contra abuso. | 1. Toda entrada (query, params, body) pasa por esquemas Zod. 2. `helmet`, CORS con lista blanca (`CORS_ORIGINS`) y cuerpos JSON de 10 KB como máximo. 3. *Rate limit* de 120 peticiones por minuto por IP en `/api/*` (el SSE queda fuera). 4. Consultas con Prisma (parametrizadas), sin SQL concatenado. |
-| **RNF-11** | Trazabilidad | Historial de cambios legible en ambos repositorios. | Ramas `main`, `develop` y `feature/*`, integradas con merges `--no-ff`. Commits pequeños con Conventional Commits y etiqueta `v1.0.0`. |
+| **RNF-11** | Trazabilidad | Historial de cambios legible en ambos repositorios. | Ramas `main`, `develop` y `feature/*`, integradas por pull request. Commits pequeños con Conventional Commits y una etiqueta por versión (`v1.0.0` en adelante), publicada como release. |
 | **RNF-12** | Accesibilidad | La información no depende solo del color. | Alzas y bajas con color y flecha (▲/▼). Buscador con rol *combobox* operable con teclado. `aria-live` en la hora de actualización. Se respeta `prefers-reduced-motion`. |
 | **RNF-13** | Compatibilidad | Funciona en navegadores modernos. | Últimas versiones de Chrome, Edge, Firefox y Safari, en escritorio y móvil (todos soportan `EventSource`). |
 | **RNF-14** | Portabilidad | El proyecto se instala igual en cualquier máquina. | Node.js 22 y MySQL 8 o MariaDB 10.6+. La base se crea con migraciones de Prisma (`npm run db:migrate`) o con `database/schema.sql`, y todo se configura por `.env`. |
@@ -313,4 +313,4 @@ El detalle de la integración está en [API_COINMARKETCAP.md](API_COINMARKETCAP.
 - Alertas de precio, portafolio con cantidades compradas o conversión a otras monedas.
 - Escalado horizontal: con varias instancias, la caché y el *cooldown* pasarían a Redis, el cron a un único *worker* (ya posible con `SCHEDULER_ENABLED=false`) y el SSE a un canal pub/sub.
 - Compactación del historial antiguo (mejora futura, §5.4).
-- Despliegue público (opcional en el enunciado; no incluido en esta versión).
+- Archivos de despliegue en los repositorios: la aplicación está publicada en https://node.3-148-89-98.sslip.io (opcional del enunciado), pero los contenedores y el proxy se configuran solo en el servidor.
