@@ -7,6 +7,8 @@ cotizaciones en **MySQL** y sirve el historial para las gráficas de la SPA
 
 Prueba técnica para IGNIWEB S.A.S.
 
+**Aplicación desplegada:** <https://node.3-148-89-98.sslip.io> · API: <https://node.3-148-89-98.sslip.io/api/health>. Corre en una instancia EC2 de AWS detrás de Caddy (HTTPS automático con Let's Encrypt), con MySQL 8.4 y una instantánea cada 10 minutos.
+
 ## Contenido
 
 - [Stack y decisiones](#stack-y-decisiones)
