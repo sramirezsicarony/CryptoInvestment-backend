@@ -303,3 +303,6 @@ por límite diario y hasta el día 1 por límite mensual.
 - [Análisis y decisiones (RF/RNF, endpoints, arquitectura)](docs/ANALISIS.md)
 - [Uso de la API de CoinMarketCap](docs/API_COINMARKETCAP.md)
 - [Modelo entidad-relación (PDF)](docs/modelo_er.pdf)
+- [Documentación técnica completa (Word)](docs/Documentacion_Tecnica_CryptoInvestment.docx)
+- [Guía de ejecución paso a paso (Word)](docs/Guia_Ejecucion_CryptoInvestment.docx)
+- [Resumen ejecutivo de la entrega (HTML)](docs/Resumen_Ejecutivo_CryptoInvestment.html)
